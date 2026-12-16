@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #070812;
+  --bg-twilight: #0d1024;
+  --bg-card: rgba(16, 20, 46, 0.86);
+  --bg-card-solid: #111532;
+  --neon-pink: #ff2e93;
+  --neon-pink-solid: #d91b79;
+  --neon-cyan: #00e5ff;
+  --neon-amber: #ff9e2c;
+  --neon-gold: #ffd166;
+  --text-primary: #f4f7ff;
+  --text-secondary: #c5cde8;
+  --text-muted: #939ec4;
+  --border-subtle: rgba(148, 163, 224, 0.18);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-hud {
+  font-family: var(--font-hud), system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Neon surface utilities */
+.vice-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 24, 56, 0.92),
+    rgba(10, 12, 30, 0.92)
+  );
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.vice-panel-pink {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 16, 48, 0.92),
+    rgba(11, 11, 28, 0.94)
+  );
+  border: 1px solid rgba(255, 46, 147, 0.28);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.neon-text-pink {
+  text-shadow:
+    0 0 18px rgba(255, 46, 147, 0.55),
+    0 0 38px rgba(255, 46, 147, 0.25);
+}
+
+.neon-text-cyan {
+  text-shadow:
+    0 0 14px rgba(0, 229, 255, 0.5),
+    0 0 32px rgba(0, 229, 255, 0.2);
+}
+
+/* Tactile button press feedback */
+.vice-btn {
+  transition:
+    transform 150ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo),
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo);
+}
+
+.vice-btn:active {
+  transform: scale(0.97);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+/* Perspective coastal road grid */
+.vice-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 46, 147, 0.22) 1px, transparent 1px);
+  background-size: 48px 32px;
+  transform: perspective(480px) rotateX(68deg);
+  transform-origin: center bottom;
+}
+
+/* Subtle CRT / HUD scanline texture */
+.vice-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+@keyframes pulseSlow {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-slow,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
+
+html[data-reduced-motion="true"] .animate-pulse-slow,
+html[data-reduced-motion="true"] .animate-float-slow {
+  animation: none !important;
+}
+
+/* Native details summary styling */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
